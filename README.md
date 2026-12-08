@@ -35,7 +35,7 @@ npx -y skills add realhansguo-ai/tutor -g --all
 
 ```text
 00_learning_plan.md   目标任务、领域地图、学习路线、留出验收题
-00_learner_state.md   掌握等级、错误记录、复习队列
+00_learner_state.md   掌握等级与证据、错误记录与错误模式、复习队列
 02_notes/             单元笔记
 03_practice/          练习与批改记录
 04_checks/            阶段验收卷和报告

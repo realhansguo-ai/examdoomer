@@ -107,7 +107,7 @@ python3 scripts/prepare_after_class.py \
 
 ### 4. 建立画像并生成笔记
 
-按 [unit-workflow.md](unit-workflow.md) 执行知识重构；其中按 [course-routing.md](course-routing.md) 自动判断知识形态和处理模式，按 [mode-guides.md](mode-guides.md) 组织内容。笔记必须以以下 frontmatter 开头：
+按 [unit-workflow.md](unit-workflow.md) 执行知识重构；其中按 [course-routing.md](course-routing.md) 判断知识形态和处理模式，并按命中的模式组织内容。笔记必须以以下 frontmatter 开头：
 
 ```yaml
 ---
@@ -172,4 +172,4 @@ python3 scripts/refresh_course_index.py --course-root <课程根目录>
 - Markdown 与公式检查通过。
 - 未经确认没有启动讲透模式；确认开启时，笔记标记 `depth_mode: "deep"`，关键外部主张可追溯，研究记录与原件分开。
 
-交付时列出原始材料包、转写、课程笔记和索引的路径，并说明课次／日期的来源、是否开启讲透模式、质询方式及任何待核实项。
+交付时列出原始材料包、转写、课程笔记和索引的路径，说明课次／日期的来源和待核实项；开启了讲透模式时，再说明质询方式。
