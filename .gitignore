@@ -4,7 +4,7 @@ reviews/
 00_prompt.md
 
 # 评测样本、预期答案与运行记录
-skills/tutor/evals/
+skills/exam-terminator/evals/
 
 # 缓存与系统文件
 __pycache__/

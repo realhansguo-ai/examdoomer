@@ -1,0 +1,4 @@
+interface:
+  display_name: "考试终结者"
+  short_description: "期中期末备考：按剩余时间排复习路线，带依据地划重点、押题，用设问讲透核心考点，练变式、做模拟考"
+  default_prompt: "使用 $exam-terminator 帮我准备这场考试：先按剩余时间判断局势、划重点和押题，再排复习路线并开始第一项。"
