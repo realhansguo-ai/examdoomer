@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 CSS_PATH = Path(__file__).resolve().parent.parent / "assets" / "pack.css"
-HOME = "https://github.com/realhansguo-ai/tutor"
+HOME = "https://github.com/realhansguo-ai/examdoomer"
 
 # ---------------------------------------------------------------- LaTeX → MathML
 
@@ -489,7 +489,7 @@ class Renderer:
                 elif value:
                     level = min(5, max(1, round(value / peak * 5)))
                     cells.append(f'<td class="h{level}">{self.inline(cell)}</td>')
-                elif "★" in cell:
+                elif re.match(r"★+(?:[\s/（(、，]|$)", cell):
                     cells.append(f'<td class="stars">{self.inline(cell)}</td>')
                 else:
                     empty = ' class="none"' if cell in ("", "—", "-", "–", "无") else ""
@@ -799,7 +799,7 @@ class Pack:
         raw = self.meta.get("exam", "")
         match = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]+(\d{1,2}:\d{2}))?", raw)
         if not match:
-            return f'<div class="count"><p><b class="word">待定</b></p><span>{esc(raw) or "考试日期还不知道"}</span></div>'
+            return f'<div class="count"><p><b class="word">待定</b></p><span>{esc(raw.replace("待定", "").strip()) or "考试日期还不知道"}</span></div>'
         date = dt.date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
         left = (date - self.today).days
         when = f"{date.month} 月 {date.day} 日 周{'一二三四五六日'[date.weekday()]} {match.group(4) or ''}".strip()
@@ -880,7 +880,8 @@ def page(title, body, today, pack):
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{esc(title)}</title><style>\n{css}\n</style></head><body>{toggle}<main>{body}</main>"
         f"<footer>{note}<p>{today.year} 年 {today.month} 月 {today.day} 日更新 · "
-        f'<a href="{HOME}">考试终结者.skill</a></p></footer></body></html>\n')
+        f'<a href="{HOME}">考试终结者.skill</a> 生成'
+        f'{"，帮到你的话，点个 ⭐ 让更多同学看到" if pack else ""}</p></footer></body></html>\n')
 
 
 def read_source(path: Path):
