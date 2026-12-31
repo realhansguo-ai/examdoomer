@@ -1,0 +1,48 @@
+name: 🎯 晒押题结果
+description: 考完了，押中几道、押偏几道都欢迎
+title: "[押题结果] 课程名"
+body:
+  - type: markdown
+    attributes:
+      value: 这里是公开页面。请不要写姓名、学号、学校和老师的名字，也不要上传学校不允许外传的试卷。
+  - type: input
+    id: course
+    attributes:
+      label: 哪门课，期中还是期末
+      placeholder: 概率论与数理统计，期末
+    validations:
+      required: true
+  - type: checkboxes
+    id: materials
+    attributes:
+      label: 当时给了哪些资料
+      options:
+        - label: 往年卷
+        - label: 复习提纲或考试范围
+        - label: 作业
+        - label: 课件或讲义
+        - label: 课堂录音
+        - label: 什么都没有
+  - type: input
+    id: hits
+    attributes:
+      label: 大题一共几道，考法被押到的有几道
+      description: 考法相同、换了数字或背景也算押到，只是章节相同不算。
+      placeholder: 共 6 道，押到 4 道
+    validations:
+      required: true
+  - type: textarea
+    id: misses
+    attributes:
+      label: 押偏了哪些，实际考了什么
+      description: 用自己的话说考点就行，不用抄原题。这部分对改进最有用。
+  - type: textarea
+    id: more
+    attributes:
+      label: 还想说点什么
+  - type: checkboxes
+    id: quote
+    attributes:
+      label: 引用许可
+      options:
+        - label: 可以在 README 里匿名引用这条结果
