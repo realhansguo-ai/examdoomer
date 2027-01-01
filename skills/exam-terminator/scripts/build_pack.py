@@ -437,13 +437,14 @@ class Renderer:
             self.report.error(self.where, "SVG 缺少 viewBox，手机上会显示不全")
         return f'<figure class="fig">{src.strip()}</figure>'
 
-    def table(self, rows, kind="") -> str:
-        def split(line):
-            guarded = re.sub(r"\$[^$]*\$", lambda m: m.group(0).replace("|", "\x01"), line.strip().strip("|"))
-            return [c.strip().replace("\x01", "|") for c in re.split(r"(?<!\\)\|", guarded)]
+    @staticmethod
+    def cells(line):
+        guarded = re.sub(r"\$[^$]*\$", lambda m: m.group(0).replace("|", "\x01"), line.strip().strip("|"))
+        return [c.strip().replace("\x01", "|") for c in re.split(r"(?<!\\)\|", guarded)]
 
-        head = split(rows[0])
-        body = [split(r) for r in rows[2:]]
+    def table(self, rows, kind="") -> str:
+        head = self.cells(rows[0])
+        body = [self.cells(r) for r in rows[2:]]
         for row in body:
             if len(row) != len(head):
                 self.report.error(self.where, f"表格这一行列数对不上：{' | '.join(row)[:50]}")
@@ -811,6 +812,35 @@ class Pack:
             big = '<b class="word">已考完</b>'
         return f'<div class="count"><p>{big}</p><span>{esc(when)}</span></div>'
 
+    def reverse(self, lines, index):
+        """逆向报告：第一屏上能单独截图的一块，每条发现都带凭据。"""
+        where = self.r.where = "逆向报告"
+        rows = [l for l in lines if l.strip().startswith("|")][2:]
+        out = ""
+        for line in rows:
+            cells = self.r.cells(line)
+            if len(cells) != 3:
+                self.report.error(where, f"每行要有三格：逆向出什么｜发现｜凭据。这行不对：{line.strip()[:40]}")
+                continue
+            big, finding, proof = cells
+            if not (big and finding and proof):
+                self.report.error(where, f"三格都要填，没有凭据就不写进来：{line.strip()[:40]}")
+            if "经验推测" in proof:
+                self.report.error(where, "只收能翻回材料查到的发现，经验推测不要写进来")
+            if sum(1 if c.isascii() else 2 for c in big) > 8:
+                self.report.error(where, f"第一格太长，最多 4 个汉字或 8 个数字字母：“{big}”")
+            for name, cell, limit in (("发现", finding, 30), ("凭据", proof, 45)):
+                size = len(re.sub(r"[\s*$]", "", cell))
+                if size > limit:
+                    self.report.error(where, f"“{big}”的{name}有 {size} 字，最多 {limit} 字，手机截图才放得下")
+            self.quote_check(where, finding + proof)
+            out += (f"<li><b>{self.r.inline(big)}</b><div><p>{self.r.inline(finding)}</p>"
+                    f'<p class="proof">{self.r.inline(proof)}</p></div></li>')
+        if not 3 <= len(rows) <= 5:
+            self.report.error(where, f"写了 {len(rows)} 条，要 3—5 条。凑不出 3 条就删掉这一节")
+        return (f'<section class="reverse"><header><h2 id="s{index}">逆向报告</h2><span>考试终结者.skill</span></header>'
+                f"<ol>{out}</ol></section>")
+
     def build(self):
         self.r.where = "标题"
         if not self.title:
@@ -824,6 +854,11 @@ class Pack:
         for index, (title, lines) in enumerate(self.sections, 1):
             self.r.where = title
             nav.append(f'<a href="#s{index}">{esc(re.split("[：（]", title)[0])}</a>')
+            if title == "逆向报告":
+                if index != 1:
+                    self.report.error(title, "要放在大标题后面、其他各节前面")
+                parts.append(("reverse", self.reverse(lines, index)))
+                continue
             if title.startswith(PAPER_TITLES):
                 papers += 1
                 parts.append(("paper", self.paper(title, lines, index)))
@@ -863,7 +898,10 @@ class Pack:
             f'<header class="hero"><div class="top"><p class="course">{esc(self.meta.get("course", ""))}'
             f'<small>{esc(self.meta.get("format", ""))}</small></p>{self.countdown()}</div>'
             f"<h1>{finding}</h1>{self.r.blocks(self.lead)}{progress}</header>")
-        first = parts.pop(0)[1] if parts and parts[0][0] == "heat" else ""
+        first = ""
+        for kind in ("reverse", "heat"):
+            if parts and parts[0][0] == kind:
+                first += parts.pop(0)[1]
         body = (f'{hero}{first}<ul class="seen">{seen}</ul><nav>{"".join(nav)}</nav>'
                 + "".join(markup for _, markup in parts))
         return page(self.meta.get("course", "") + " 备考包", body, self.today, True)
