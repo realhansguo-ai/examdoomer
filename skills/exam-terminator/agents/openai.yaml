@@ -1,4 +1,4 @@
 interface:
   display_name: "考试终结者"
-  short_description: "把课件和往年卷变成备考包：老师的出题规律、带依据的重点、一整套押题卷和到考前的安排，做完还能批改"
+  short_description: "备考教练：逆向老师的出题方式，做出备考包，批改作答、讲懂考点、按剩余天数排计划"
   default_prompt: "使用 $exam-terminator，根据我给的课程资料做一份备考包。"

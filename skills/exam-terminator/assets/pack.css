@@ -59,6 +59,16 @@ mtable.cs mtd { text-align: left; }
 .hero > p { max-width: 40em; }
 .progress { font: 18px/1.7 var(--kai); color: var(--red); }
 .progress b { font-size: 26px; }
+.reverse { margin: 26px 0 0; border: 2px solid var(--ink); break-inside: avoid; }
+.reverse header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 22px; background: var(--ink); color: #fff; }
+.reverse h2 { margin: 0; font-size: 22px; font-weight: 900; }
+.reverse header span { font-size: 13px; opacity: .8; white-space: nowrap; }
+.reverse ol { list-style: none; margin: 0; padding: 4px 22px; }
+.reverse li { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; align-items: center; margin: 0; padding: 12px 0; }
+.reverse li + li { border-top: 1px solid var(--line); }
+.reverse li > b { font: 900 34px/1.15 var(--song); color: var(--red); font-variant-numeric: lining-nums; white-space: nowrap; }
+.reverse p { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.55; }
+.reverse .proof { font: 16px/1.55 var(--kai); color: var(--red); }
 .first { margin-top: 26px; }
 .first h2 { font-size: 20px; margin-bottom: 10px; }
 .heat th, .heat td { border: 2px solid #fff; padding: 9px 10px; }
@@ -164,6 +174,8 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 56px 90px; font-size: 1
   .course { font-size: 17px; } .course small { font-size: 13px; }
   .count b { font-size: 58px; } .count b.word { font-size: 36px; } .count i { font-size: 14px; } .count span { font-size: 13px; }
   .hero h1 { font-size: 27px; margin: 22px 0 10px; }
+  .reverse header { padding: 8px 14px; } .reverse ol { padding: 2px 14px; }
+  .reverse li { grid-template-columns: 6.2rem 1fr; gap: 10px; padding: 10px 0; } .reverse li > b { font-size: 24px; } .reverse p { font-size: 16px; } .reverse .proof { font-size: 15px; }
   .heat { font-size: 14px; } .heat th, .heat td { padding: 8px 7px; } .heat td { min-width: 5.3em; } .heat tbody th { min-width: 5em; padding-left: 0; } .heat tbody th.nb { padding-right: 10px; } .heat td.bet { min-width: 7.5em; }
   nav { margin: 22px -18px 0; padding: 12px 18px; gap: 20px; }
   dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 8px; }
@@ -194,6 +206,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 56px 90px; font-size: 1
   h2, h3 { break-after: avoid; }
   .hint { display: none; } .cards label > span::after { display: none; } .cards label { padding: 5px 0; grid-template-columns: 11em 1fr; }
   .card-box { break-before: page; }
+  .first { break-inside: avoid; }
   .ans { background: none; border: 1px solid var(--line); }
   .scroll, .eq { overflow: visible; }
   footer { padding: 6mm 0 0; }
